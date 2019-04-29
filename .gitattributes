@@ -1,0 +1,2 @@
+data/output/pre_trained_cnn/*.pt filter=lfs diff=lfs merge=lfs -text
+data/output/features/*.csv filter=lfs diff=lfs merge=lfs -text
