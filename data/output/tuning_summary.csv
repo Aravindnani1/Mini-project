@@ -1,0 +1,8 @@
+Rank,Experiment_ID,Accuracy_%,Dropout,Optimizer,Learning_Rate,Classifier,Epochs,Training_Time_sec,Final_Loss,Target_Achieved
+1,2,97.56,0.3,Adam,0.0005,Sigmoid,15,494.8,0.0675,YES
+2,4,95.78,0.5,Adam,0.0003,Sigmoid,15,436.9,0.1120,YES
+3,3,95.44,0.4,Adam,0.0003,Sigmoid,15,494.3,0.1269,YES
+4,5,94.09,0.3,SGD,0.001,Sigmoid,15,235.0,0.1589,YES
+5,6,93.81,0.4,SGD,0.001,Sigmoid,15,234.8,0.1765,YES
+6,7,87.88,0.3,RMSprop,0.0005,Sigmoid,15,246.0,0.2749,NO
+7,1,0.00,0.3,Adam,0.0003,Sigmoid,0,21.3,N/A,NO

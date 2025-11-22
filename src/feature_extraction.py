@@ -8,7 +8,6 @@ with torch.no_grad():
     model.load_state_dict(torch.load('../data/output/pre_trained_cnn/CASIA2_WithRot_LR001_b128_nodrop.pt',
                                      map_location=lambda storage, loc: storage))
     model.eval()
-    model = model.double()
 
     authentic_path = 'D:/CASIA2/Au/*'
     tampered_path = 'D:/CASIA2/Tp/*'

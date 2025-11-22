@@ -3,7 +3,12 @@ from glob import glob
 import cv2
 import matplotlib.pyplot as plt
 import numpy as np
-from skimage.measure import compare_ssim
+try:
+    # newer versions
+    from skimage.metrics import structural_similarity as compare_ssim
+except Exception:
+    # older versions
+    from skimage.measure import compare_ssim
 
 from patch_extraction.extraction_utils import delete_prev_images
 
@@ -40,23 +45,25 @@ def extract_masks():
     """
     Extracts and saves all the masks.
     """
-    # create the save directory
-    save_dir = 'masks'
+    # compute repository root and save directory
+    repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+    save_dir = os.path.join(repo_root, 'patch_extraction', 'masks')
     if not os.path.exists(save_dir):
         os.makedirs(save_dir)
     else:
         delete_prev_images(save_dir)
 
-    # read the authentic and tampered images
-    Au_pic_list = glob('..' + os.sep + '..' + os.sep + 'data' + os.sep + 'CASIA2' + os.sep + 'Au' + os.sep + '*')
-    Sp_pic_list = glob('..' + os.sep + '..' + os.sep + 'data' + os.sep + 'CASIA2' + os.sep + 'Tp' + os.sep + '*')
+    # read the authentic and tampered images from repo data folder
+    Au_pic_list = glob(os.path.join(repo_root, 'data', 'CASIA2', 'Au', '*'))
+    Sp_pic_list = glob(os.path.join(repo_root, 'data', 'CASIA2', 'Tp', '*'))
 
-    au_index = [3, 6, 7, 12]  # indices of authetic image name
+    au_index = [3, 6, 7, 12]  # indices of authentic image name
 
     Au_pic_dict = {
         au_pic.split(os.sep)[-1][au_index[0]:au_index[1]] + au_pic.split(os.sep)[-1][au_index[2]:au_index[3]]:
             au_pic for au_pic
         in Au_pic_list}
+
     # extract the mask for every tampered image
     for _, Sp_pic in enumerate(Sp_pic_list):
         find_mask(Sp_pic, Au_pic_dict)

@@ -72,10 +72,9 @@ class CNN(nn.Module):
         x = f.relu(self.conv8(x))
         x = x.view(-1, 16 * 5 * 5)
 
-        # In the training phase we also need the fully connected layer with softmax
         if self.training:
-            # x = self.drop1(x) # used only for the NC dataset
-            x = f.relu(self.fc(x))
-            x = f.softmax(x, dim=1)
+            x = self.drop1(x)
+
+        x = self.fc(x)
 
         return x

@@ -1,0 +1,5 @@
+- [x] Audit current CNN architecture and dataset splits for baseline metrics
+- [x] Design enhanced augmentation and training regimen targeting ≥99% accuracy
+- [x] Implement updated training script with scheduler, longer training, and logging
+- [x] Execute training run and capture metrics for validation/test sets
+- [ ] Document results and recommendations for further tuning (if needed)

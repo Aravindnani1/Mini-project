@@ -1,0 +1,94 @@
+{
+    "target_accuracy": 0.99,
+    "parameter_updates": {
+        "classifier_dropout": {
+            "recommended_values": [0.3, 0.35, 0.4],
+            "rationale": "Higher dropout before the classifier head improves generalisation on limited patch data."
+        },
+        "optimizers": {
+            "fixed": "adam",
+            "weight_decay": 0.0001,
+            "notes": "Optimizer is now pinned to Adam as requested; tune only the learning rate schedule." 
+        },
+        "schedulers": {
+            "choices": [
+                {
+                    "name": "onecycle",
+                    "settings": {
+                        "max_lr": [0.0002, 0.0003],
+                        "pct_start": 0.15,
+                        "div_factor": 10.0,
+                        "final_div_factor": 1000.0
+                    }
+                },
+                {
+                    "name": "cosine",
+                    "settings": {
+                        "t0_epochs": [8, 10],
+                        "tmult": 1.5
+                    }
+                }
+            ],
+            "rationale": "Aggressive warm-up/cool-down cycles reduce overfitting once the backbone is unfrozen."
+        },
+        "label_smoothing": {
+            "recommended_range": [0.03, 0.08],
+            "rationale": "Mitigates over-confident predictions and improves calibration."
+        },
+        "gradient_clipping": {
+            "recommended_norm": 1.0,
+            "rationale": "Stabilises fine-tuning when using mixed-precision or larger batch sizes."
+        }
+    },
+    "suggested_experiments": [
+        {
+            "id": "exp_a",
+            "description": "Adam + OneCycleLR with sigmoid head",
+            "params": {
+                "epochs": 40,
+                "batch_size": 48,
+                "learning_rate": 0.00026,
+                "classifier_dropout": 0.35,
+                "scheduler": "onecycle",
+                "grad_clip": 1.0,
+                "train_ratio": 0.9
+            }
+        },
+        {
+            "id": "exp_b",
+            "description": "Adam + CosineAnnealingWarmRestarts",
+            "params": {
+                "epochs": 45,
+                "batch_size": 64,
+                "learning_rate": 0.00024,
+                "scheduler": "cosine",
+                "cosine_t0": 10,
+                "cosine_tmult": 2,
+                "classifier_dropout": 0.4,
+                "grad_clip": 1.0,
+                "train_ratio": 0.9
+            }
+        },
+        {
+            "id": "exp_c",
+            "description": "Fine-tune with longer schedule and mild dropout annealing",
+            "params": {
+                "epochs": 60,
+                "batch_size": 32,
+                "learning_rate": 0.00022,
+                "scheduler": "cosine",
+                "cosine_t0": 12,
+                "cosine_tmult": 2,
+                "classifier_dropout": 0.3,
+                "grad_clip": 0.8,
+                "train_ratio": 0.92
+            }
+        }
+    ],
+    "notes": [
+        "Optimizer is fixed to Adam; focus on scheduler and dropout sweeps.",
+        "Current sigmoid baseline reaches 92.81% validation accuracy in 1 epoch (checkpoint saved).",
+        "Enable mixed precision on CUDA hardware to explore larger batch sizes without memory pressure.",
+        "Combine these parameter sweeps with additional augmentation (RandomErasing, rotations) already present in the pipeline."
+    ]
+}

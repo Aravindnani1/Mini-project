@@ -1,0 +1,258 @@
+[
+  {
+    "dropout_rate": 0.0,
+    "optimizer": "adam",
+    "activation": "relu",
+    "epochs": 5,
+    "batch_size": 32,
+    "learning_rate": 0.0003,
+    "dataset_size": 400,
+    "final_accuracy": 0.685,
+    "best_accuracy": 0.685,
+    "final_loss": 0.6197164838130658,
+    "best_loss": 0.6197164838130658,
+    "epoch_accuracies": [
+      0.58,
+      0.6375,
+      0.655,
+      0.6725,
+      0.685
+    ],
+    "epoch_losses": [
+      0.676197730577909,
+      0.6654909619918237,
+      0.6522183143175565,
+      0.6421443361502427,
+      0.6197164838130658
+    ],
+    "training_time_seconds": 29.678609371185303,
+    "device": "cpu",
+    "experiment_id": 1,
+    "timestamp": "2025-10-23T17:12:46.585691",
+    "success": true
+  },
+  {
+    "dropout_rate": 0.0,
+    "optimizer": "adam",
+    "activation": "sigmoid",
+    "epochs": 5,
+    "batch_size": 32,
+    "learning_rate": 0.0003,
+    "dataset_size": 400,
+    "final_accuracy": 0.665,
+    "best_accuracy": 0.665,
+    "final_loss": 0.6631986132034888,
+    "best_loss": 0.6631986132034888,
+    "epoch_accuracies": [
+      0.48,
+      0.5,
+      0.5175,
+      0.57,
+      0.665
+    ],
+    "epoch_losses": [
+      0.6929905873078567,
+      0.6906091616703913,
+      0.6855272834117596,
+      0.6738401467983539,
+      0.6631986132034888
+    ],
+    "training_time_seconds": 28.57244062423706,
+    "device": "cpu",
+    "experiment_id": 2,
+    "timestamp": "2025-10-23T17:13:15.199578",
+    "success": true
+  },
+  {
+    "dropout_rate": 0.0,
+    "optimizer": "adam",
+    "activation": "tanh",
+    "epochs": 5,
+    "batch_size": 32,
+    "learning_rate": 0.0003,
+    "dataset_size": 400,
+    "final_accuracy": 0.7125,
+    "best_accuracy": 0.7125,
+    "final_loss": 0.6469553892429059,
+    "best_loss": 0.6469553892429059,
+    "epoch_accuracies": [
+      0.505,
+      0.5025,
+      0.6075,
+      0.65,
+      0.7125
+    ],
+    "epoch_losses": [
+      0.6885949235696059,
+      0.6841884897305415,
+      0.6673309069413406,
+      0.6686503291130066,
+      0.6469553892429059
+    ],
+    "training_time_seconds": 28.213873863220215,
+    "device": "cpu",
+    "experiment_id": 3,
+    "timestamp": "2025-10-23T17:13:43.468194",
+    "success": true
+  },
+  {
+    "dropout_rate": 0.0,
+    "optimizer": "sgd",
+    "activation": "relu",
+    "epochs": 5,
+    "batch_size": 32,
+    "learning_rate": 0.0003,
+    "dataset_size": 400,
+    "final_accuracy": 0.5075,
+    "best_accuracy": 0.5075,
+    "final_loss": 0.689027855029473,
+    "best_loss": 0.689027855029473,
+    "epoch_accuracies": [
+      0.4925,
+      0.495,
+      0.5075,
+      0.5075,
+      0.5075
+    ],
+    "epoch_losses": [
+      0.6934146835253789,
+      0.6935263230250432,
+      0.6906388218586261,
+      0.6894167386568509,
+      0.689027855029473
+    ],
+    "training_time_seconds": 28.43667984008789,
+    "device": "cpu",
+    "experiment_id": 4,
+    "timestamp": "2025-10-23T17:14:11.950078",
+    "success": true
+  },
+  {
+    "dropout_rate": 0.0,
+    "optimizer": "sgd",
+    "activation": "sigmoid",
+    "epochs": 5,
+    "batch_size": 32,
+    "learning_rate": 0.0003,
+    "dataset_size": 400,
+    "final_accuracy": 0.6225,
+    "best_accuracy": 0.6225,
+    "final_loss": 0.6922580966582665,
+    "best_loss": 0.6922580966582665,
+    "epoch_accuracies": [
+      0.575,
+      0.62,
+      0.61,
+      0.58,
+      0.6225
+    ],
+    "epoch_losses": [
+      0.6925345705105708,
+      0.6925317049026489,
+      0.6925565829643836,
+      0.6923921337494483,
+      0.6922580966582665
+    ],
+    "training_time_seconds": 27.664587259292603,
+    "device": "cpu",
+    "experiment_id": 5,
+    "timestamp": "2025-10-23T17:14:39.666830",
+    "success": true
+  },
+  {
+    "dropout_rate": 0.0,
+    "optimizer": "sgd",
+    "activation": "tanh",
+    "epochs": 5,
+    "batch_size": 32,
+    "learning_rate": 0.0003,
+    "dataset_size": 400,
+    "final_accuracy": 0.5125,
+    "best_accuracy": 0.5475,
+    "final_loss": 0.6924918064704308,
+    "best_loss": 0.6924918064704308,
+    "epoch_accuracies": [
+      0.4725,
+      0.5475,
+      0.49,
+      0.49,
+      0.5125
+    ],
+    "epoch_losses": [
+      0.6949011912712684,
+      0.6939159952677213,
+      0.6945490882946894,
+      0.6937833886880141,
+      0.6924918064704308
+    ],
+    "training_time_seconds": 28.520134449005127,
+    "device": "cpu",
+    "experiment_id": 6,
+    "timestamp": "2025-10-23T17:15:08.238965",
+    "success": true
+  },
+  {
+    "dropout_rate": 0.0,
+    "optimizer": "rmsprop",
+    "activation": "relu",
+    "epochs": 5,
+    "batch_size": 32,
+    "learning_rate": 0.0003,
+    "dataset_size": 400,
+    "final_accuracy": 0.6825,
+    "best_accuracy": 0.6875,
+    "final_loss": 0.5801715552806854,
+    "best_loss": 0.5801715552806854,
+    "epoch_accuracies": [
+      0.57,
+      0.655,
+      0.6725,
+      0.6875,
+      0.6825
+    ],
+    "epoch_losses": [
+      0.6866783820665799,
+      0.6630426599429204,
+      0.6364606481332046,
+      0.6104728396122272,
+      0.5801715552806854
+    ],
+    "training_time_seconds": 28.696031093597412,
+    "device": "cpu",
+    "experiment_id": 7,
+    "timestamp": "2025-10-23T17:15:36.985132",
+    "success": true
+  },
+  {
+    "dropout_rate": 0.0,
+    "optimizer": "rmsprop",
+    "activation": "sigmoid",
+    "epochs": 5,
+    "batch_size": 32,
+    "learning_rate": 0.0003,
+    "dataset_size": 400,
+    "final_accuracy": 0.6825,
+    "best_accuracy": 0.685,
+    "final_loss": 0.6123339442106394,
+    "best_loss": 0.6123339442106394,
+    "epoch_accuracies": [
+      0.54,
+      0.63,
+      0.625,
+      0.685,
+      0.6825
+    ],
+    "epoch_losses": [
+      0.6927688947090735,
+      0.6693900502645053,
+      0.6752409201401931,
+      0.6435779333114624,
+      0.6123339442106394
+    ],
+    "training_time_seconds": 28.972188472747803,
+    "device": "cpu",
+    "experiment_id": 8,
+    "timestamp": "2025-10-23T17:16:06.014587",
+    "success": true
+  }
+]

@@ -88,15 +88,24 @@ def save_patches(patches, num_of_patches, mode, rotations, output_path, im_name,
     inds = np.random.choice(len(patches), num_of_patches, replace=False)
     if mode == 'rot':
         for i, ind in enumerate(inds):
-            image = patches[ind][0] if patch_type == 'tampered' else patches[ind]
+            # support patches entries being either (image, mask) or image array
+            p = patches[ind]
+            if patch_type == 'tampered':
+                image = p[0] if (isinstance(p, (list, tuple)) and len(p) > 0) else p
+            else:
+                image = p
             for angle in rotations:
                 im_rt = tf.rotate(PIL.Image.fromarray(np.uint8(image)), angle=angle,
                                   resample=PIL.Image.BILINEAR)
-                im_rt.save(output_path + '/{0}/{1}_{2}_{3}_{4}.png'.format(patch_type, im_name, i, angle, rep_num))
+                im_rt.save(output_path + os.sep + '{0}/{1}_{2}_{3}_{4}.png'.format(patch_type, im_name, i, angle, rep_num))
     else:
         for i, ind in enumerate(inds):
-            image = patches[ind][0] if patch_type == 'tampered' else patches[ind]
-            io.imsave(output_path + '/{0}/{1}_{2}_{3}.png'.format(patch_type, im_name, i, rep_num), image)
+            p = patches[ind]
+            if patch_type == 'tampered':
+                image = p[0] if (isinstance(p, (list, tuple)) and len(p) > 0) else p
+            else:
+                image = p
+            io.imsave(output_path + os.sep + '{0}/{1}_{2}_{3}.png'.format(patch_type, im_name, i, rep_num), image)
 
 
 def create_dirs(output_path):

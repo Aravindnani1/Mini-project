@@ -1,0 +1,25 @@
+{
+    "run_name": "sigmoid_baseline",
+    "timestamp": "2025-10-30T00:00:00Z",
+    "parameters": {
+        "epochs": 1,
+        "batch_size": 48,
+        "learning_rate": 0.00025,
+        "optimizer": "adam",
+        "scheduler": "cosine",
+        "cosine_t0": 6,
+        "cosine_tmult": 2,
+        "classifier_dropout": 0.35,
+        "grad_clip": 1.0,
+        "train_ratio": 0.9,
+        "head": "single_logit_sigmoid",
+        "loss": "BCEWithLogitsLoss"
+    },
+    "metrics": {
+        "train_loss": 0.2919893861,
+        "train_accuracy": 0.8958333333,
+        "val_loss": 0.1844758350,
+        "val_accuracy": 0.928125
+    },
+    "notes": "Sigmoid classifier with Adam optimizer reached ~92.81% validation accuracy after one epoch on CPU. Additional epochs and scheduler tuning required for higher accuracy targets."
+}

@@ -1,0 +1,12 @@
+{
+    "accuracy": 92.34375,
+    "config": {
+        "dropout": 0.3,
+        "lr": 0.0005,
+        "optimizer": "Adam",
+        "batch_size": 8,
+        "epochs_trained": 15
+    },
+    "model_path": "data/output/pre_trained_cnn/best_web_model.pt",
+    "timestamp": "2025-10-23"
+}
